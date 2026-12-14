@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "pigment-deck/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PigmentDeck",
+          "tagName": "swatch-pigment-deck",
+          "customElement": true,
+          "description": "A spatial row of eight relief tiles with roving radio navigation.",
+          "events": [
+            {
+              "name": "swatch-select",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-pigment-deck",
+          "declaration": {
+            "name": "PigmentDeck",
+            "module": "pigment-deck/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PigmentDeck",
+          "declaration": {
+            "name": "PigmentDeck",
+            "module": "pigment-deck/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "studio-light/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "StudioLight",
+          "tagName": "swatch-studio-light",
+          "customElement": true,
+          "description": "A reactive sample vessel with cool-to-warm illumination.",
+          "events": [
+            {
+              "name": "swatch-light",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-studio-light",
+          "declaration": {
+            "name": "StudioLight",
+            "module": "studio-light/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "StudioLight",
+          "declaration": {
+            "name": "StudioLight",
+            "module": "studio-light/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "harmony-picker/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "HarmonyPicker",
+          "tagName": "swatch-harmony-picker",
+          "customElement": true,
+          "description": "Preview deterministic color harmonies without changing the source pigment.",
+          "events": [
+            {
+              "name": "swatch-harmony",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-harmony-picker",
+          "declaration": {
+            "name": "HarmonyPicker",
+            "module": "harmony-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HarmonyPicker",
+          "declaration": {
+            "name": "HarmonyPicker",
+            "module": "harmony-picker/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "palette-tray/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PaletteTray",
+          "tagName": "swatch-palette-tray",
+          "customElement": true,
+          "description": "Pin, remove and export up to four original pigment values.",
+          "events": [
+            {
+              "name": "swatch-palette",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-palette-tray",
+          "declaration": {
+            "name": "PaletteTray",
+            "module": "palette-tray/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaletteTray",
+          "declaration": {
+            "name": "PaletteTray",
+            "module": "palette-tray/index.js"
+          }
+        }
+      ]
+    }
+  ]
+}
