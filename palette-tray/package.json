@@ -1,0 +1,31 @@
+{
+  "name": "@brajesh31-dev/swatch-relief-ui-palette-tray",
+  "version": "1.0.0",
+  "description": "Pin, remove and export up to four original pigment values.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css",
+    "./demo": "./index.html"
+  },
+  "files": [
+    "index.js",
+    "styles.css",
+    "index.html",
+    "README.md",
+    "LICENSE",
+    "format.js"
+  ],
+  "sideEffects": [
+    "./index.js",
+    "./styles.css"
+  ],
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-relief-ui.git",
+    "directory": "palette-tray"
+  }
+}
