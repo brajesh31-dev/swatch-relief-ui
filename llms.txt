@@ -1,0 +1,18 @@
+# Swatch Relief UI
+
+> Original palette workbench and four dependency-free custom elements, MIT © 2026 Brajesh Kumar.
+
+## Documentation
+- [README](https://github.com/brajesh31-dev/swatch-relief-ui/blob/main/README.md): start, offline package installs, and root import compatibility.
+- [API](https://github.com/brajesh31-dev/swatch-relief-ui/blob/main/docs/API.md): element properties, events, and pure math functions.
+- [Workbench guide](https://github.com/brajesh31-dev/swatch-relief-ui/blob/main/docs/WORKBENCH.md): keyboard, export, lighting, and harmony.
+- [Custom elements manifest](https://brajesh31-dev.github.io/swatch-relief-ui/custom-elements.json): machine-readable tags and events.
+
+## Standalone demos
+- [Pigment Deck](https://brajesh31-dev.github.io/swatch-relief-ui/pigment-deck/): A spatial row of eight relief tiles with roving radio navigation.
+- [Studio Light](https://brajesh31-dev.github.io/swatch-relief-ui/studio-light/): A reactive sample vessel with cool-to-warm illumination.
+- [Harmony Picker](https://brajesh31-dev.github.io/swatch-relief-ui/harmony-picker/): Preview deterministic color harmonies without changing the source pigment.
+- [Palette Tray](https://brajesh31-dev.github.io/swatch-relief-ui/palette-tray/): Pin, remove and export up to four original pigment values.
+
+## Distribution
+The GitHub Pages build can host verified per-component tarballs and checksums under `/downloads/components/`. It does not establish availability on npmjs.com. Keep copyright notices when redistributing.
