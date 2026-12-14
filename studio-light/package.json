@@ -1,0 +1,31 @@
+{
+  "name": "@brajesh31-dev/swatch-relief-ui-studio-light",
+  "version": "1.0.0",
+  "description": "A reactive sample vessel with cool-to-warm illumination.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css",
+    "./demo": "./index.html"
+  },
+  "files": [
+    "index.js",
+    "styles.css",
+    "index.html",
+    "README.md",
+    "LICENSE",
+    "mix.js"
+  ],
+  "sideEffects": [
+    "./index.js",
+    "./styles.css"
+  ],
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-relief-ui.git",
+    "directory": "studio-light"
+  }
+}
