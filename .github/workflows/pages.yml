@@ -19,14 +19,16 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: npm test
-      - run: npm run test:browser
-      - run: npm pack --dry-run
-      - if: github.event_name != 'pull_request'
-        run: |
-          mkdir site
-          cp -r index.html src assets .nojekyll site/
-          printf '{"commit":"%s"}\n' "$GITHUB_SHA" > site/version.json
+      - run: npm run check
+      - run: npm run pack:components
+      - run: npm pack --dry-run --ignore-scripts
+      - run: npm run build:pages
+      - run: npm install --prefix "$RUNNER_TEMP/swatch-browser" --no-audit --no-fund playwright-core@1.62.1
+      - run: |
+          export SWATCH_PLAYWRIGHT_PATH="$RUNNER_TEMP/swatch-browser/node_modules/playwright-core"
+          export BROWSER_BIN="$(command -v google-chrome || command -v chromium)"
+          npm run test:browser
+      - run: node -e 'const fs=require("node:fs"),a=require("node:assert/strict");a.equal(JSON.parse(fs.readFileSync("site/version.json","utf8")).commit,process.env.GITHUB_SHA)'
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
