@@ -1,0 +1,11 @@
+:host{display:block;color:#273b39;font:500 1rem/1.5 system-ui,sans-serif}*,*::before,*::after{box-sizing:border-box}button,input,select{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #185b53;outline-offset:3px}
+.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,620px);gap:clamp(3px,1vw,9px);transform-style:preserve-3d;min-height:85px;align-items:end}
+.tiles button{width:100%;height:65px;border:1px solid #81978b;background:#fbf6e9;padding:4px;border-radius:3px;cursor:pointer;transform:rotateX(36deg) translateZ(0);box-shadow:0 6px #c0b7a2,0 12px 10px #29483c30;transition:transform .39s cubic-bezier(.22,.8,.27,1.25),box-shadow .35s;backface-visibility:hidden}
+.tiles button[aria-checked="true"]{transform:translateY(-13px) rotateX(0);box-shadow:0 4px #a3b2a3,0 23px 16px #39594d60}
+.tiles button[data-near]:not([aria-checked="true"]){transform:translateY(-5px) rotateX(21deg)}
+.tile-chip{display:block;height:75%;background:var(--tone);box-shadow:inset 0 3px #ffffff35,inset 0 -2px #17221d30;border-radius:1px}
+.tile-mark{display:block;margin:.1rem auto 0;background:#5a665d;border-radius:5px;width:32%;height:2px}
+.name{font-weight:850}
+.tiles{grid-template-columns:repeat(var(--columns,8),minmax(0,1fr));margin:auto;perspective:760px}.tiles button{min-height:44px}.name{display:block;text-align:center;margin:.35rem 0 0}.tiles button:focus-visible{position:relative;z-index:2}
+@media(max-width:450px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:.7rem}.tiles button{height:48px}}
+@media(prefers-reduced-motion:reduce){.tiles button{transition:none!important}}
