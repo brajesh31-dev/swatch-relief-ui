@@ -1,0 +1,4 @@
+site/
+component-dist/
+node_modules/
+*.tgz
