@@ -1,0 +1,30 @@
+{
+  "name": "@brajesh31-dev/swatch-relief-ui-pigment-deck",
+  "version": "1.0.0",
+  "description": "A spatial row of eight relief tiles with roving radio navigation.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css",
+    "./demo": "./index.html"
+  },
+  "files": [
+    "index.js",
+    "styles.css",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./index.js",
+    "./styles.css"
+  ],
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-relief-ui.git",
+    "directory": "pigment-deck"
+  }
+}
