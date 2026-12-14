@@ -5,9 +5,15 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/component-packages.yml']
 permissions:
   contents: read
+  actions: read
   packages: write
+  issues: read
+  pull-requests: read
 concurrency:
   group: standalone-component-packages
   cancel-in-progress: false
@@ -26,19 +32,31 @@ jobs:
           node-version: 24
           registry-url: https://npm.pkg.github.com
           scope: '@brajesh31-dev'
+      - name: Require a clear issue and pull request queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prs=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '[.[][]] | length')
+          issues=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '[.[][] | select(has("pull_request")|not)] | length')
+          if [[ "$prs" != 0 || "$issues" != 0 ]]; then
+            printf 'Release blocked: %s open pull requests, %s open issues.\n' "$prs" "$issues" >&2
+            exit 1
+          fi
       - name: Verify current stable release and build standalone packages
         env:
           GH_TOKEN: ${{ github.token }}
-          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha || '' }}
         run: |
           set -euo pipefail
           latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
           [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           tagged=$(git rev-parse "$latest^{commit}")
-          if [[ "$tagged" != "$VERIFIED_SHA" ]]; then
+          if [[ -n "$VERIFIED_SHA" && "$tagged" != "$VERIFIED_SHA" ]]; then
             echo "No component publication: latest tag is not the verified commit."
             exit 0
           fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$tagged&status=success&per_page=30" --jq 'any(.workflow_runs[]; .name=="Publish verified version" and .conclusion=="success")')" = true
           git checkout --detach "$tagged"
           [[ -n "$(node -p "require('./package.json').scripts['pack:components'] || ''")" ]]
           npm run pack:components
@@ -65,7 +83,7 @@ jobs:
               test "$(cat "$RUNNER_TEMP/item-integrity")" = "$checksum"
             else
               grep -q 'E404' "$RUNNER_TEMP/item-errors" || { cat "$RUNNER_TEMP/item-errors" >&2; exit 1; }
-              npm publish "$archive" --ignore-scripts --registry "$registry"
+              npm publish "$PWD/$archive" --ignore-scripts --registry "$registry"
             fi
             actual=''
             for attempt in 1 2 3 4; do
