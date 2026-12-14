@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "slug": "pigment-deck",
+      "directory": "pigment-deck",
+      "tag": "swatch-pigment-deck",
+      "packageName": "@brajesh31-dev/swatch-relief-ui-pigment-deck",
+      "files": [
+        "index.js",
+        "styles.css",
+        "index.html",
+        "README.md",
+        "LICENSE"
+      ]
+    },
+    {
+      "slug": "studio-light",
+      "directory": "studio-light",
+      "tag": "swatch-studio-light",
+      "packageName": "@brajesh31-dev/swatch-relief-ui-studio-light",
+      "files": [
+        "index.js",
+        "styles.css",
+        "index.html",
+        "README.md",
+        "LICENSE",
+        "mix.js"
+      ]
+    },
+    {
+      "slug": "harmony-picker",
+      "directory": "harmony-picker",
+      "tag": "swatch-harmony-picker",
+      "packageName": "@brajesh31-dev/swatch-relief-ui-harmony-picker",
+      "files": [
+        "index.js",
+        "styles.css",
+        "index.html",
+        "README.md",
+        "LICENSE",
+        "math.js"
+      ]
+    },
+    {
+      "slug": "palette-tray",
+      "directory": "palette-tray",
+      "tag": "swatch-palette-tray",
+      "packageName": "@brajesh31-dev/swatch-relief-ui-palette-tray",
+      "files": [
+        "index.js",
+        "styles.css",
+        "index.html",
+        "README.md",
+        "LICENSE",
+        "format.js"
+      ]
+    }
+  ]
+}
