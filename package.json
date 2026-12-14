@@ -1,1 +1,57 @@
-{"name":"swatch-relief-ui","version":"1.0.0","description":"A spatial palette and pigment workbench","type":"module","private":true,"author":"Brajesh Kumar","license":"MIT","repository":"github:brajesh31-dev/swatch-relief-ui","exports":{".":"./src/pigment.js"},"files":["src","assets","README.md","LICENSE","docs","CHANGELOG.md"],"scripts":{"test":"node --test","test:browser":"bash test/browser.sh"}}
+{
+  "name": "swatch-relief-ui",
+  "version": "1.1.0",
+  "description": "A spatial palette and pigment workbench",
+  "type": "module",
+  "private": true,
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": "github:brajesh31-dev/swatch-relief-ui",
+  "exports": {
+    ".": "./pigment-core.js",
+    "./workbench": "./swatch-relief.js",
+    "./custom-elements.json": "./custom-elements.json",
+    "./pigment-deck": "./pigment-deck/index.js",
+    "./pigment-deck/styles.css": "./pigment-deck/styles.css",
+    "./studio-light": "./studio-light/index.js",
+    "./studio-light/styles.css": "./studio-light/styles.css",
+    "./harmony-picker": "./harmony-picker/index.js",
+    "./harmony-picker/styles.css": "./harmony-picker/styles.css",
+    "./palette-tray": "./palette-tray/index.js",
+    "./palette-tray/styles.css": "./palette-tray/styles.css"
+  },
+  "files": [
+    "pigment-core.js",
+    "swatch-relief.js",
+    "workbench.js",
+    "workbench.css",
+    "index.html",
+    "assets",
+    "component-pack-map.json",
+    "custom-elements.json",
+    "llms.txt",
+    "llm.txt",
+    "pigment-deck",
+    "studio-light",
+    "harmony-picker",
+    "palette-tray",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/pigment.test.mjs",
+    "check": "node scripts/check-layout.mjs && npm test",
+    "test:browser": "node test/components-browser.cjs",
+    "pack:components": "node scripts/pack-components.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
+  },
+  "customElements": "./custom-elements.json",
+  "sideEffects": [
+    "./swatch-relief.js",
+    "./workbench.js",
+    "./*/index.js",
+    "./*/styles.css"
+  ]
+}
