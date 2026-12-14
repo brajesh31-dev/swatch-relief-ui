@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Swatch Relief browser verification</title><body data-result="pending"><output id="out"></output><iframe title="Relief studio" style="width:375px;height:850px;border:0"></iframe>
+<script>
+const f=document.querySelector('iframe');
+f.onload=async()=>{
+ try{
+ const w=f.contentWindow,d=f.contentDocument;
+ const get=s=>d.querySelector(s),must=(v,m)=>{if(!v)throw Error(m)};
+ if(!get('.tiles button'))await new Promise(r=>w.setTimeout(r,100));
+ const buttons=d.querySelectorAll('.tiles button');must(buttons.length===8,'eight pigment controls');
+ buttons[0].focus();buttons[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+ must(buttons[1].getAttribute('aria-checked')==='true','arrow selects pigment');
+ const original=get('.vessel').style.getPropertyValue('--pigment');get('#lamp').value='90';get('#lamp').dispatchEvent(new w.Event('input'));
+ must(get('.vessel').style.getPropertyValue('--pigment')!==original,'light affects render');
+ get('#pin').click();must(get('.pin').textContent==='#D9A449','anchor stores original color rather than lighting');
+ get('#rule').value='triad';get('#rule').dispatchEvent(new w.Event('change'));must(d.querySelectorAll('.suggestion').length===3,'triad suggests three');
+ Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:undefined});get('#copy-css').click();await Promise.resolve();must(get('textarea').value.includes('--pigment-1: #D9A449'),'copy fallback exposes correct CSS');
+ must(d.documentElement.scrollWidth<=d.defaultView.innerWidth,'375px gallery does not overflow');
+ if(w.matchMedia('(prefers-reduced-motion: reduce)').matches)must(w.getComputedStyle(buttons[1]).transitionDuration==='0s','motion preference');
+ document.body.dataset.result='pass';document.querySelector('#out').textContent='Studio navigation, light, anchors, harmony, exports, narrow view, and reduced motion passed.';
+ }catch(e){document.body.dataset.result='fail';document.querySelector('#out').textContent=e.message;}
+};
+f.src='../index.html';
+</script></body></html>
