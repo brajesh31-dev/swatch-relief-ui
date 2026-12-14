@@ -1,0 +1,3 @@
+# Swatch Relief UI documentation index
+
+See [llms.txt](llms.txt) for the canonical index of component APIs, demos, and distribution links.
