@@ -1,7 +1,8 @@
-# Swatch Relief workbench
+# Pigment Observatory workbench
 
-The page has a keyboard-operable radiogroup with wrapping arrow navigation and Home/End. Pin up to four actual colors; labels show the exact hex, independent of the rendered light. The first anchor supplies the reference for analogous, complementary, split complement, and triadic suggestions. The output is deterministic and does not assert formal color accessibility or perceive spectral paint interactions.
+1. Choose a pigment with touch or pointer, or focus the active tile and use arrows, Home or End.
+2. Change the named Studio light range. It affects the glazed preview only.
+3. Use the Harmony select to preview analogous, complement, triad, or split complement. The first pin, when present, anchors the harmony; otherwise the active pigment does.
+4. Pin as many as four distinct pigments. Remove individual pins or clear all. Copy the original hex values or the CSS variables. If Clipboard access fails, the same payload is selected in a visible copy field.
 
-Use the studio light control to compare the same pigment under warm, neutral, and cool illumination. It does not change the stored values. The resulting palette can be copied as plain hex values or CSS custom properties. If clipboard access is unavailable, the text is selected in an accessible field to copy manually. No local storage or network persistence is used.
-
-Reduced-motion disables tile and vessel transitions only; selection and exports stay functional. Core implementation is exported from `src/pigment.js`: `parseHex`, `rgbToHsl`, `hslToHex`, `palette`, `mixLight`, and `cssPalette`.
+Preference for reduced motion disables relief and vessel transitions without hiding any control or state. Pins are intentionally in memory and are not transmitted or persisted.
