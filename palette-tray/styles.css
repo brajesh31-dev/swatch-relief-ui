@@ -1,0 +1,10 @@
+:host{display:block;color:#273b39;font:500 1rem/1.5 system-ui,sans-serif}*,*::before,*::after{box-sizing:border-box}button,input,select{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #185b53;outline-offset:3px}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap}
+.controls button{padding:.6rem .85rem;border:1px solid #43675b;border-radius:5px;background:#244e43;color:#fff;font:700 .9rem system-ui;cursor:pointer}
+.controls button:disabled{opacity:.5;cursor:default}
+.pin{display:inline-flex;align-items:center;gap:.4rem;background:#fcf7e8;border:1px solid #96ac9d;border-radius:4px;padding:.3rem .55rem;font:700 .75rem monospace}
+.pin i{height:.9rem;width:.9rem;border-radius:50%}
+textarea{display:block;min-width:0;width:min(100%,25rem);min-height:3.2rem;padding:.5rem;background:#fcf7e8;color:#263c38;border:1px solid #59786d;margin-top:.55rem}
+textarea[hidden]{display:none}
+.status{min-height:1.5rem;color:#235746}
+.tray{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;border-block:1px solid #9cb7ac;min-height:3.3rem;padding:.65rem .05rem;margin:.55rem 0}.controls button{min-height:44px}.pin button{background:none;border:0;border-radius:3px;color:#294c3e;min-width:32px;min-height:32px;font-size:1.1rem;cursor:pointer}.pin{min-height:38px}.status{margin:.4rem 0}
