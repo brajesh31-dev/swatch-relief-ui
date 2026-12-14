@@ -30,7 +30,7 @@ jobs:
           npm run test:browser
       - run: node -e 'const fs=require("node:fs"),a=require("node:assert/strict");a.equal(JSON.parse(fs.readFileSync("site/version.json","utf8")).commit,process.env.GITHUB_SHA)'
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
   deploy:
